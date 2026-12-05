@@ -86,8 +86,8 @@ table.findings td.rule{display:flex;gap:8px;align-items:baseline;margin-top:6px}
 .inv th:nth-child(4),.inv td:nth-child(4),.inv th:nth-child(2),.inv td:nth-child(2){display:none}}
 
 </style>
-</head>
-<body>
+<style>.report-index{position:sticky;top:0;z-index:20;background:var(--bg,var(--paper,var(--ground,#fff)));color:var(--ink,#18251e);border-bottom:1px solid var(--rule,#dce2da);padding:12px max(5vw,16px);font:400 14px/1.45 var(--sans,system-ui,sans-serif)}h2[id]{scroll-margin-top:110px}.report-index summary{cursor:pointer;font-size:13px;min-height:36px;align-items:center}.report-index-links{display:flex;gap:8px 24px;flex-wrap:wrap;padding:5px 0}.report-index-links a{text-decoration:none;border-bottom:1px solid transparent;padding:7px 0;min-height:34px}.report-index-links a:hover{border-color:currentColor}.report-index a:focus-visible,.report-skip:focus-visible{outline:2px solid currentColor;outline-offset:4px}.report-skip{position:fixed;top:-100px;left:16px;z-index:100;background:white;color:#15261c;padding:14px 18px}.report-skip:focus{top:12px}@media(min-width:800px){.report-index summary{display:flex}}@media(max-width:799px){.report-index-links{max-height:190px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}.report-index summary{display:flex}.report-index a{overflow-wrap:anywhere}}@media print{.report-index,.report-skip{display:none!important}thead{display:table-header-group}tr,figure{break-inside:avoid}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style></head>
+<body><a class="report-skip" href="#report-section-1">Skip to results</a><details class="report-index" open><summary>On this page</summary><nav class="report-index-links" aria-label="Report sections"><a href="#report-section-1">What to fix</a><a href="#report-section-2">Event inventory</a><a href="#report-section-3">How the grade is computed</a><a href="#report-section-4">What the scanner saw</a></nav></details>
 <header class="band">
 <div class="wrap grid">
 <div class="lead">
@@ -106,10 +106,10 @@ table.findings td.rule{display:flex;gap:8px;align-items:baseline;margin-top:6px}
 </header>
 <main class="wrap">
 <section class="block" id="findings">
-<h2>What to fix</h2>
+<h2 id="report-section-1">What to fix</h2>
 <p class="sub">10 errors and 7 warnings. Errors fail the build by default.</p>
 <h3>Broken, stray and shorted traces <span>9</span></h3>
-<div class="table"><table class="findings"><thead><tr><th>Where</th><th>Finding and fix</th><th class="rule">Rule</th></tr></thead><tbody>
+<div class="table"><table class="findings"><thead><tr><th scope="col">Where</th><th scope="col">Finding and fix</th><th class="rule" scope="col">Rule</th></tr></thead><tbody>
 <tr><td class="where"><code>tracking-plan.yaml:83</code></td><td class="finding"><p><span class="sev e">Error</span> trial_ended is in the plan but never fires</p><p class="fix">Instrument it where the action completes, or mark it status: planned until it ships.</p></td><td class="rule"><code>TA001</code><span>missing-event</span></td></tr>
 <tr><td class="where"><code>tracking-plan.yaml:95</code></td><td class="finding"><p><span class="sev e">Error</span> report_exported is in the plan but never fires</p><p class="fix">Instrument it where the action completes, or mark it status: planned until it ships.</p></td><td class="rule"><code>TA001</code><span>missing-event</span></td></tr>
 <tr><td class="where"><code>tracking-plan.yaml:101</code></td><td class="finding"><p><span class="sev e">Error</span> dashboard_viewed is in the plan but never fires</p><p class="fix">Instrument it where the action completes, or mark it status: planned until it ships.</p></td><td class="rule"><code>TA001</code><span>missing-event</span></td></tr>
@@ -121,7 +121,7 @@ table.findings td.rule{display:flex;gap:8px;align-items:baseline;margin-top:6px}
 <tr><td class="where"><code>web/<wbr>src/<wbr>legacy/<wbr>pageviews.js:3</code></td><td class="finding"><p><span class="sev w">Warning</span> legacy_page_view is deprecated in the plan but still fires</p><p class="fix">Remove the call or switch to the replacement event.</p></td><td class="rule"><code>TA011</code><span>deprecated-event</span></td></tr>
 </tbody></table></div>
 <h3>Property faults <span>5</span></h3>
-<div class="table"><table class="findings"><thead><tr><th>Where</th><th>Finding and fix</th><th class="rule">Rule</th></tr></thead><tbody>
+<div class="table"><table class="findings"><thead><tr><th scope="col">Where</th><th scope="col">Finding and fix</th><th class="rule" scope="col">Rule</th></tr></thead><tbody>
 <tr><td class="where"><code>web/<wbr>src/<wbr>pages/<wbr>Onboarding.tsx:9</code></td><td class="finding"><p><span class="sev e">Error</span> team_invite_sent is missing required property source</p><p class="fix">Pass source here, or mark it optional in the plan.</p></td><td class="rule"><code>TA006</code><span>missing-required-property</span></td></tr>
 <tr><td class="where"><code>web/<wbr>src/<wbr>pages/<wbr>Checkout.tsx:15</code></td><td class="finding"><p><span class="sev e">Error</span> order_completed.revenue is string &quot;49.00&quot;, the plan expects number</p><p class="fix">Send revenue as number.</p></td><td class="rule"><code>TA008</code><span>property-type</span></td></tr>
 <tr><td class="where"><code>web/<wbr>src/<wbr>pages/<wbr>Settings.tsx:6</code></td><td class="finding"><p><span class="sev e">Error</span> plan_upgraded.billing is &quot;annually&quot;, not one of &quot;monthly&quot;, &quot;annual&quot;</p><p class="fix">Use one of &quot;monthly&quot;, &quot;annual&quot;, or add &quot;annually&quot; to the plan.</p></td><td class="rule"><code>TA008</code><span>property-type</span></td></tr>
@@ -129,16 +129,16 @@ table.findings td.rule{display:flex;gap:8px;align-items:baseline;margin-top:6px}
 <tr><td class="where"><code>web/<wbr>src/<wbr>legacy/<wbr>pageviews.js:3</code></td><td class="finding"><p><span class="sev w">Warning</span> legacy_page_view sends path, which the plan does not define</p><p class="fix">Add path to the plan for legacy_page_view, or stop sending it.</p></td><td class="rule"><code>TA007</code><span>unplanned-property</span></td></tr>
 </tbody></table></div>
 <h3>Naming <span>3</span></h3>
-<div class="table"><table class="findings"><thead><tr><th>Where</th><th>Finding and fix</th><th class="rule">Rule</th></tr></thead><tbody>
+<div class="table"><table class="findings"><thead><tr><th scope="col">Where</th><th scope="col">Finding and fix</th><th class="rule" scope="col">Rule</th></tr></thead><tbody>
 <tr><td class="where"><code>web/<wbr>src/<wbr>components/<wbr>ShareButton.tsx:8</code></td><td class="finding"><p><span class="sev w">Warning</span> ShareLinkCopied does not follow snake_case object_action</p><p class="fix">Rename to share_link_copied.</p></td><td class="rule"><code>TA004</code><span>event-naming</span></td></tr>
 <tr><td class="where"><code>web/<wbr>src/<wbr>pages/<wbr>Checkout.tsx:13</code></td><td class="finding"><p><span class="sev w">Warning</span> Order Completed does not follow snake_case object_action</p><p class="fix">Rename to order_completed.</p></td><td class="rule"><code>TA004</code><span>event-naming</span></td></tr>
 <tr><td class="where"><code>web/<wbr>src/<wbr>components/<wbr>ShareButton.tsx:8</code></td><td class="finding"><p><span class="sev w">Warning</span> Property pageUrl does not follow snake_case</p><p class="fix">Rename to page_url.</p></td><td class="rule"><code>TA009</code><span>property-naming</span></td></tr>
 </tbody></table></div>
 </section>
 <section class="block" id="inventory">
-<h2>Event inventory</h2>
+<h2 id="report-section-2">Event inventory</h2>
 <p class="sub">16 planned events, 14 event names in code from 16 call sites. Convention: snake_case object_action (set in the plan).</p>
-<div class="table"><table class="inv"><thead><tr><th>Event</th><th>Plan</th><th class="num">Call sites</th><th>First call site</th><th>Result</th></tr></thead><tbody>
+<div class="table"><table class="inv"><thead><tr><th scope="col">Event</th><th scope="col">Plan</th><th class="num" scope="col">Call sites</th><th scope="col">First call site</th><th scope="col">Result</th></tr></thead><tbody>
 <tr><td><code>signup_started</code></td><td>Active</td><td class="num">1</td><td class="where"><code>web/<wbr>src/<wbr>pages/<wbr>Signup.tsx:8</code></td><td>Continuous</td></tr>
 <tr><td><code>signup_completed</code></td><td>Active</td><td class="num">1</td><td class="where"><code>web/<wbr>src/<wbr>pages/<wbr>Signup.tsx:13</code></td><td>Continuous</td></tr>
 <tr><td><code>onboarding_step_viewed</code></td><td>Active</td><td class="num">1</td><td class="where"><code>web/<wbr>src/<wbr>pages/<wbr>Onboarding.tsx:4</code></td><td>Continuous</td></tr>
@@ -160,13 +160,13 @@ table.findings td.rule{display:flex;gap:8px;align-items:baseline;margin-top:6px}
 </tbody></table></div>
 </section>
 <section class="block" id="grade">
-<h2>How the grade is computed</h2>
+<h2 id="report-section-3">How the grade is computed</h2>
 <p class="sub">A weighted average of four shares, rounded to a score out of 100. Same plan and code, same grade, every run.</p>
-<div class="table"><table class="comp"><thead><tr><th>Component</th><th>Measured</th><th class="num">Weight</th><th class="num">Share</th></tr></thead><tbody><tr><td>Coverage</td><td>9 of 14 planned events fire</td><td class="num">40%</td><td class="num">64%</td></tr><tr><td>Conformance</td><td>10 of 16 call sites use a planned name</td><td class="num">25%</td><td class="num">63%</td></tr><tr><td>Properties</td><td>42 of 47 property checks pass</td><td class="num">20%</td><td class="num">89%</td></tr><tr><td>Naming</td><td>18 of 20 event names follow the convention</td><td class="num">15%</td><td class="num">90%</td></tr></tbody></table></div>
+<div class="table"><table class="comp"><thead><tr><th scope="col">Component</th><th scope="col">Measured</th><th class="num" scope="col">Weight</th><th class="num" scope="col">Share</th></tr></thead><tbody><tr><td>Coverage</td><td>9 of 14 planned events fire</td><td class="num">40%</td><td class="num">64%</td></tr><tr><td>Conformance</td><td>10 of 16 call sites use a planned name</td><td class="num">25%</td><td class="num">63%</td></tr><tr><td>Properties</td><td>42 of 47 property checks pass</td><td class="num">20%</td><td class="num">89%</td></tr><tr><td>Naming</td><td>18 of 20 event names follow the convention</td><td class="num">15%</td><td class="num">90%</td></tr></tbody></table></div>
 <p class="small">Grade bands, minimum score: A+ 97, A 93, A- 90, B+ 87, B 83, B- 80, C+ 77, C 73, C- 70, D+ 67, D 63, D- 60, F 0.</p>
 </section>
 <section class="block" id="scan">
-<h2>What the scanner saw</h2>
+<h2 id="report-section-4">What the scanner saw</h2>
 <p class="sub">12 files scanned, 9 files with tracking calls. Call sites by SDK: Segment 12, PostHog 2, Amplitude 1 and Mixpanel 1.</p>
 <ul class="plain"><li><code>track_event()</code> in <code>api/app/events.py:13</code> forwards its argument 2 as the event name.</li><li><code>track()</code> in <code>web/src/lib/analytics.ts:14</code> forwards its argument 1 as the event name and adds app_version.</li></ul>
 

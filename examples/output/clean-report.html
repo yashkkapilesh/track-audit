@@ -86,8 +86,8 @@ table.findings td.rule{display:flex;gap:8px;align-items:baseline;margin-top:6px}
 .inv th:nth-child(4),.inv td:nth-child(4),.inv th:nth-child(2),.inv td:nth-child(2){display:none}}
 
 </style>
-</head>
-<body>
+<style>.report-index{position:sticky;top:0;z-index:20;background:var(--bg,var(--paper,var(--ground,#fff)));color:var(--ink,#18251e);border-bottom:1px solid var(--rule,#dce2da);padding:12px max(5vw,16px);font:400 14px/1.45 var(--sans,system-ui,sans-serif)}h2[id]{scroll-margin-top:110px}.report-index summary{cursor:pointer;font-size:13px;min-height:36px;align-items:center}.report-index-links{display:flex;gap:8px 24px;flex-wrap:wrap;padding:5px 0}.report-index-links a{text-decoration:none;border-bottom:1px solid transparent;padding:7px 0;min-height:34px}.report-index-links a:hover{border-color:currentColor}.report-index a:focus-visible,.report-skip:focus-visible{outline:2px solid currentColor;outline-offset:4px}.report-skip{position:fixed;top:-100px;left:16px;z-index:100;background:white;color:#15261c;padding:14px 18px}.report-skip:focus{top:12px}@media(min-width:800px){.report-index summary{display:flex}}@media(max-width:799px){.report-index-links{max-height:190px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px 20px}.report-index summary{display:flex}.report-index a{overflow-wrap:anywhere}}@media print{.report-index,.report-skip{display:none!important}thead{display:table-header-group}tr,figure{break-inside:avoid}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}</style></head>
+<body><a class="report-skip" href="#report-section-1">Skip to results</a><details class="report-index" open><summary>On this page</summary><nav class="report-index-links" aria-label="Report sections"><a href="#report-section-1">Nothing to fix</a><a href="#report-section-2">Event inventory</a><a href="#report-section-3">How the grade is computed</a><a href="#report-section-4">What the scanner saw</a></nav></details>
 <header class="band clean">
 <div class="wrap grid">
 <div class="lead">
@@ -106,14 +106,14 @@ table.findings td.rule{display:flex;gap:8px;align-items:baseline;margin-top:6px}
 </header>
 <main class="wrap">
 <section class="block" id="findings">
-<h2>Nothing to fix</h2>
+<h2 id="report-section-1">Nothing to fix</h2>
 <p class="sub">Every planned event fires under its planned name with its planned properties.</p>
 
 </section>
 <section class="block" id="inventory">
-<h2>Event inventory</h2>
+<h2 id="report-section-2">Event inventory</h2>
 <p class="sub">4 planned events, 4 event names in code from 4 call sites. Convention: Object Action (set in the plan).</p>
-<div class="table"><table class="inv"><thead><tr><th>Event</th><th>Plan</th><th class="num">Call sites</th><th>First call site</th><th>Result</th></tr></thead><tbody>
+<div class="table"><table class="inv"><thead><tr><th scope="col">Event</th><th scope="col">Plan</th><th class="num" scope="col">Call sites</th><th scope="col">First call site</th><th scope="col">Result</th></tr></thead><tbody>
 <tr><td><code>Signup Completed</code></td><td>Active</td><td class="num">1</td><td class="where"><code>src/<wbr>store.js:4</code></td><td>Continuous</td></tr>
 <tr><td><code>Order Completed</code></td><td>Active</td><td class="num">1</td><td class="where"><code>src/<wbr>store.js:16</code></td><td>Continuous</td></tr>
 <tr><td><code>Product Viewed</code></td><td>Active</td><td class="num">1</td><td class="where"><code>src/<wbr>store.js:8</code></td><td>Continuous</td></tr>
@@ -121,13 +121,13 @@ table.findings td.rule{display:flex;gap:8px;align-items:baseline;margin-top:6px}
 </tbody></table></div>
 </section>
 <section class="block" id="grade">
-<h2>How the grade is computed</h2>
+<h2 id="report-section-3">How the grade is computed</h2>
 <p class="sub">A weighted average of four shares, rounded to a score out of 100. Same plan and code, same grade, every run.</p>
-<div class="table"><table class="comp"><thead><tr><th>Component</th><th>Measured</th><th class="num">Weight</th><th class="num">Share</th></tr></thead><tbody><tr><td>Coverage</td><td>4 of 4 planned events fire</td><td class="num">40%</td><td class="num">100%</td></tr><tr><td>Conformance</td><td>4 of 4 call sites use a planned name</td><td class="num">25%</td><td class="num">100%</td></tr><tr><td>Properties</td><td>13 of 13 property checks pass</td><td class="num">20%</td><td class="num">100%</td></tr><tr><td>Naming</td><td>4 of 4 event names follow the convention</td><td class="num">15%</td><td class="num">100%</td></tr></tbody></table></div>
+<div class="table"><table class="comp"><thead><tr><th scope="col">Component</th><th scope="col">Measured</th><th class="num" scope="col">Weight</th><th class="num" scope="col">Share</th></tr></thead><tbody><tr><td>Coverage</td><td>4 of 4 planned events fire</td><td class="num">40%</td><td class="num">100%</td></tr><tr><td>Conformance</td><td>4 of 4 call sites use a planned name</td><td class="num">25%</td><td class="num">100%</td></tr><tr><td>Properties</td><td>13 of 13 property checks pass</td><td class="num">20%</td><td class="num">100%</td></tr><tr><td>Naming</td><td>4 of 4 event names follow the convention</td><td class="num">15%</td><td class="num">100%</td></tr></tbody></table></div>
 <p class="small">Grade bands, minimum score: A+ 97, A 93, A- 90, B+ 87, B 83, B- 80, C+ 77, C 73, C- 70, D+ 67, D 63, D- 60, F 0.</p>
 </section>
 <section class="block" id="scan">
-<h2>What the scanner saw</h2>
+<h2 id="report-section-4">What the scanner saw</h2>
 <p class="sub">2 files scanned, 1 file with tracking calls. Call sites by SDK: Segment 4.</p>
 
 

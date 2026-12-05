@@ -1,3 +1,4 @@
+import { enhanceHtml } from './presentation.js';
 // Self-contained HTML report with a strict Content-Security-Policy (no scripts).
 // A PCB-green band holds the grade, the finding, the key figures and the
 // continuity board; below it, findings grouped by meaning, the event inventory,
@@ -42,7 +43,7 @@ function boardFigure(nets, w, label, subs, cls, side = 0.36) {
  * @param {import('../audit.js').AuditResult} r
  * @param {{ llm?: { provider: string, text: string } | null }} [opts]
  */
-export function renderHtml(r, opts = {}) {
+function raw_renderHtml(r, opts = {}) {
   const h = headline(r);
   const s = r.summary;
   const conv = CONVENTIONS[r.settings.convention].label;
@@ -275,3 +276,5 @@ table.findings tr{border-bottom:1px solid var(--rule);padding:12px 0}table.findi
 table.findings td.rule{display:flex;gap:8px;align-items:baseline;margin-top:6px}table.findings td.rule span{display:inline}
 .inv th:nth-child(4),.inv td:nth-child(4),.inv th:nth-child(2),.inv td:nth-child(2){display:none}}
 `;
+
+export function renderHtml(...args) { return enhanceHtml(raw_renderHtml(...args)); }
