@@ -1,0 +1,17 @@
+{
+  "id": "track-audit",
+  "title": "Track Audit",
+  "category": "metrics-experimentation",
+  "summary": "Find the gaps between your tracking plan and code.",
+  "useCase": "Compare planned analytics events with JavaScript, TypeScript and Python call sites to find missing, unplanned, misspelled and malformed instrumentation.",
+  "output": "A tracking-health grade, evidence-linked findings and fixes, continuity visualization, inventory, HTML/Markdown/JSON/SARIF and CI annotations.",
+  "platform": "Node CLI + GitHub Action",
+  "type": "tool",
+  "rank": -55,
+  "helpers": [],
+  "image": "assets/tools/track-audit-900.webp",
+  "imageAlt": "Conceptual editorial cover for Track Audit.",
+  "repository": "https://github.com/yashkkapilesh/track-audit",
+  "download": "downloads/tools/track-audit-source.zip",
+  "page": "resources/track-audit.html"
+}
