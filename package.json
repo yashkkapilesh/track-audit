@@ -1,0 +1,65 @@
+{
+  "name": "track-audit",
+  "version": "0.1.0",
+  "description": "Tracking plan vs code. Finds planned events that never fire, unplanned and misspelled events, property faults and naming drift in JS/TS and Python analytics calls, with a tracking health grade. CLI, GitHub Action (SARIF) and Agent Skill.",
+  "type": "module",
+  "bin": {
+    "track-audit": "bin/track-audit.js"
+  },
+  "main": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "skill/",
+    "docs/rules.md",
+    "examples/acme-shop/",
+    "examples/clean/",
+    "action.yml",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "lint": "node scripts/lint.js",
+    "check": "npm run lint && npm test",
+    "docs": "node scripts/gen-rule-docs.js",
+    "examples": "node scripts/build-examples.js",
+    "demo": "node bin/track-audit.js --demo"
+  },
+  "keywords": [
+    "analytics",
+    "tracking-plan",
+    "event-tracking",
+    "segment",
+    "posthog",
+    "amplitude",
+    "mixpanel",
+    "data-quality",
+    "linter",
+    "sarif",
+    "github-action",
+    "product-management"
+  ],
+  "author": "yashkkapilesh",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashkkapilesh/track-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yashkkapilesh/track-audit/issues"
+  },
+  "homepage": "https://github.com/yashkkapilesh/track-audit#readme",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

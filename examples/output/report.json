@@ -1,0 +1,781 @@
+{
+  "tool": "track-audit",
+  "version": "0.1.0",
+  "plan": {
+    "file": "tracking-plan.yaml",
+    "format": "yaml",
+    "convention": "object_action",
+    "propertyConvention": "snake_case",
+    "events": 16
+  },
+  "score": {
+    "score": 73,
+    "grade": "C",
+    "components": [
+      {
+        "key": "coverage",
+        "label": "Coverage",
+        "weight": 40,
+        "num": 9,
+        "den": 14,
+        "value": 0.6428571428571429,
+        "detail": "9 of 14 planned events fire"
+      },
+      {
+        "key": "conformance",
+        "label": "Conformance",
+        "weight": 25,
+        "num": 10,
+        "den": 16,
+        "value": 0.625,
+        "detail": "10 of 16 call sites use a planned name"
+      },
+      {
+        "key": "properties",
+        "label": "Properties",
+        "weight": 20,
+        "num": 42,
+        "den": 47,
+        "value": 0.8936170212765957,
+        "detail": "42 of 47 property checks pass"
+      },
+      {
+        "key": "naming",
+        "label": "Naming",
+        "weight": 15,
+        "num": 18,
+        "den": 20,
+        "value": 0.9,
+        "detail": "18 of 20 event names follow the convention"
+      }
+    ]
+  },
+  "headline": {
+    "clean": false,
+    "title": "3 planned events never fire, 4 fire off the plan",
+    "lede": "9 of 14 planned events fire, 2 calls use a near-miss name, 5 property faults at call sites and 1 name built at runtime."
+  },
+  "summary": {
+    "errors": 10,
+    "warnings": 7,
+    "planEvents": 16,
+    "activeEvents": 14,
+    "implemented": 9,
+    "missing": 3,
+    "unplanned": 2,
+    "renamed": 2,
+    "propertyFaults": 5,
+    "dynamic": 1,
+    "callSites": 16,
+    "codeEvents": 14,
+    "files": 12,
+    "filesWithCalls": 9
+  },
+  "events": {
+    "implemented": [
+      "account_deleted",
+      "legacy_page_view",
+      "onboarding_step_viewed",
+      "payment_failed",
+      "plan_upgraded",
+      "search_performed",
+      "signup_completed",
+      "signup_started",
+      "subscription_renewed",
+      "team_invite_sent"
+    ],
+    "missing": [
+      {
+        "name": "trial_ended",
+        "status": "active",
+        "line": 83
+      },
+      {
+        "name": "report_exported",
+        "status": "active",
+        "line": 95
+      },
+      {
+        "name": "dashboard_viewed",
+        "status": "active",
+        "line": 101
+      },
+      {
+        "name": "feature_flag_evaluated",
+        "status": "planned",
+        "line": 107
+      }
+    ],
+    "unplanned": [
+      "trial_expired",
+      "ShareLinkCopied"
+    ],
+    "renamed": [
+      {
+        "plan": "order_completed",
+        "code": "Order Completed",
+        "kind": "format",
+        "distance": 0,
+        "planMatched": false
+      },
+      {
+        "plan": "checkout_started",
+        "code": "checkout_startd",
+        "kind": "typo",
+        "distance": 1,
+        "planMatched": false
+      }
+    ],
+    "dynamic": [
+      {
+        "name": "`search_${mode}_used`",
+        "file": "web/src/components/SearchBar.tsx",
+        "line": 7
+      }
+    ]
+  },
+  "callSites": [
+    {
+      "event": "account_deleted",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track_event",
+      "file": "api/app/accounts.py",
+      "line": 6,
+      "col": 5,
+      "constant": "Events.ACCOUNT_DELETED",
+      "via": "track_event",
+      "properties": [
+        {
+          "key": "reason",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "subscription_renewed",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track_event",
+      "file": "api/app/billing.py",
+      "line": 9,
+      "col": 5,
+      "constant": "Events.SUBSCRIPTION_RENEWED",
+      "via": "track_event",
+      "properties": [
+        {
+          "key": "plan",
+          "type": null
+        },
+        {
+          "key": "mrr",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "payment_failed",
+      "dynamic": null,
+      "sdk": "posthog",
+      "callee": "posthog.capture",
+      "file": "api/app/billing.py",
+      "line": 13,
+      "col": 13,
+      "constant": null,
+      "via": null,
+      "properties": [
+        {
+          "key": "reason",
+          "type": null
+        },
+        {
+          "key": "amount",
+          "type": null
+        },
+        {
+          "key": "retry",
+          "type": "boolean"
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "trial_expired",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track_event",
+      "file": "api/app/billing.py",
+      "line": 21,
+      "col": 5,
+      "constant": "Events.TRIAL_EXPIRED",
+      "via": "track_event",
+      "properties": [
+        {
+          "key": "converted",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "search_performed",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "window.analytics.track",
+      "file": "web/src/components/SearchBar.tsx",
+      "line": 6,
+      "col": 22,
+      "constant": null,
+      "via": null,
+      "properties": [
+        {
+          "key": "query",
+          "type": null
+        },
+        {
+          "key": "results_count",
+          "type": null
+        },
+        {
+          "key": "filters",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": null,
+      "dynamic": "`search_${mode}_used`",
+      "sdk": "amplitude",
+      "callee": "amplitude.track",
+      "file": "web/src/components/SearchBar.tsx",
+      "line": 7,
+      "col": 15,
+      "constant": null,
+      "via": null,
+      "properties": [],
+      "openProperties": true
+    },
+    {
+      "event": "ShareLinkCopied",
+      "dynamic": null,
+      "sdk": "mixpanel",
+      "callee": "mixpanel.track",
+      "file": "web/src/components/ShareButton.tsx",
+      "line": 8,
+      "col": 18,
+      "constant": null,
+      "via": null,
+      "properties": [
+        {
+          "key": "channel",
+          "type": "string"
+        },
+        {
+          "key": "pageUrl",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "legacy_page_view",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "window.analytics.track",
+      "file": "web/src/legacy/pageviews.js",
+      "line": 3,
+      "col": 20,
+      "constant": null,
+      "via": null,
+      "properties": [
+        {
+          "key": "path",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "checkout_startd",
+      "dynamic": null,
+      "sdk": "posthog",
+      "callee": "posthog.capture",
+      "file": "web/src/pages/Checkout.tsx",
+      "line": 8,
+      "col": 13,
+      "constant": null,
+      "via": null,
+      "properties": [
+        {
+          "key": "cart_value",
+          "type": null
+        },
+        {
+          "key": "item_count",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "Order Completed",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track",
+      "file": "web/src/pages/Checkout.tsx",
+      "line": 13,
+      "col": 5,
+      "constant": null,
+      "via": "track",
+      "properties": [
+        {
+          "key": "order_id",
+          "type": null
+        },
+        {
+          "key": "revenue",
+          "type": "string"
+        },
+        {
+          "key": "currency",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "onboarding_step_viewed",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track",
+      "file": "web/src/pages/Onboarding.tsx",
+      "line": 4,
+      "col": 3,
+      "constant": "EVENTS.ONBOARDING_STEP_VIEWED",
+      "via": "track",
+      "properties": [
+        {
+          "key": "step",
+          "type": "number"
+        },
+        {
+          "key": "step_name",
+          "type": "string"
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "team_invite_sent",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track",
+      "file": "web/src/pages/Onboarding.tsx",
+      "line": 9,
+      "col": 5,
+      "constant": "EVENTS.TEAM_INVITE_SENT",
+      "via": "track",
+      "properties": [
+        {
+          "key": "invitee_count",
+          "type": null
+        },
+        {
+          "key": "role",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "plan_upgraded",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track",
+      "file": "web/src/pages/Settings.tsx",
+      "line": 6,
+      "col": 5,
+      "constant": null,
+      "via": "track",
+      "properties": [
+        {
+          "key": "from_plan",
+          "type": null
+        },
+        {
+          "key": "to_plan",
+          "type": null
+        },
+        {
+          "key": "billing",
+          "type": "string"
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "team_invite_sent",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track",
+      "file": "web/src/pages/Settings.tsx",
+      "line": 10,
+      "col": 5,
+      "constant": null,
+      "via": "track",
+      "properties": [
+        {
+          "key": "invitee_count",
+          "type": null
+        },
+        {
+          "key": "role",
+          "type": "string"
+        },
+        {
+          "key": "source",
+          "type": "string"
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "signup_started",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track",
+      "file": "web/src/pages/Signup.tsx",
+      "line": 8,
+      "col": 5,
+      "constant": "EVENTS.SIGNUP_STARTED",
+      "via": "track",
+      "properties": [
+        {
+          "key": "method",
+          "type": "string"
+        }
+      ],
+      "openProperties": false
+    },
+    {
+      "event": "signup_completed",
+      "dynamic": null,
+      "sdk": "segment",
+      "callee": "track",
+      "file": "web/src/pages/Signup.tsx",
+      "line": 13,
+      "col": 5,
+      "constant": "EVENTS.SIGNUP_COMPLETED",
+      "via": "track",
+      "properties": [
+        {
+          "key": "method",
+          "type": null
+        },
+        {
+          "key": "plan",
+          "type": "string"
+        },
+        {
+          "key": "referrer",
+          "type": null
+        }
+      ],
+      "openProperties": false
+    }
+  ],
+  "wrappers": [
+    {
+      "name": "track_event",
+      "file": "api/app/events.py",
+      "line": 13,
+      "eventIndex": 1,
+      "propsIndex": 2,
+      "injects": [],
+      "sdk": "segment"
+    },
+    {
+      "name": "track",
+      "file": "web/src/lib/analytics.ts",
+      "line": 14,
+      "eventIndex": 0,
+      "propsIndex": 1,
+      "injects": [
+        "app_version"
+      ],
+      "sdk": "segment"
+    }
+  ],
+  "findings": [
+    {
+      "message": "trial_ended is in the plan but never fires",
+      "hint": "Instrument it where the action completes, or mark it status: planned until it ships.",
+      "event": "trial_ended",
+      "file": "tracking-plan.yaml",
+      "line": 83,
+      "where": "plan",
+      "col": 1,
+      "ruleId": "TA001",
+      "ruleName": "missing-event",
+      "severity": "error",
+      "category": "continuity"
+    },
+    {
+      "message": "report_exported is in the plan but never fires",
+      "hint": "Instrument it where the action completes, or mark it status: planned until it ships.",
+      "event": "report_exported",
+      "file": "tracking-plan.yaml",
+      "line": 95,
+      "where": "plan",
+      "col": 1,
+      "ruleId": "TA001",
+      "ruleName": "missing-event",
+      "severity": "error",
+      "category": "continuity"
+    },
+    {
+      "message": "dashboard_viewed is in the plan but never fires",
+      "hint": "Instrument it where the action completes, or mark it status: planned until it ships.",
+      "event": "dashboard_viewed",
+      "file": "tracking-plan.yaml",
+      "line": 101,
+      "where": "plan",
+      "col": 1,
+      "ruleId": "TA001",
+      "ruleName": "missing-event",
+      "severity": "error",
+      "category": "continuity"
+    },
+    {
+      "message": "trial_expired fires in 1 place but is not in the plan",
+      "hint": "Add it to the plan with a description and its properties, or remove the call.",
+      "event": "trial_expired",
+      "file": "api/app/billing.py",
+      "line": 21,
+      "col": 5,
+      "where": "code",
+      "ruleId": "TA002",
+      "ruleName": "unplanned-event",
+      "severity": "error",
+      "category": "continuity",
+      "sites": [
+        {
+          "file": "api/app/billing.py",
+          "line": 21,
+          "col": 5
+        }
+      ]
+    },
+    {
+      "message": "ShareLinkCopied fires in 1 place but is not in the plan",
+      "hint": "Add it to the plan with a description and its properties, or remove the call.",
+      "event": "ShareLinkCopied",
+      "file": "web/src/components/ShareButton.tsx",
+      "line": 8,
+      "col": 18,
+      "where": "code",
+      "ruleId": "TA002",
+      "ruleName": "unplanned-event",
+      "severity": "error",
+      "category": "continuity",
+      "sites": [
+        {
+          "file": "web/src/components/ShareButton.tsx",
+          "line": 8,
+          "col": 18
+        }
+      ]
+    },
+    {
+      "message": "checkout_startd fires instead of planned checkout_started (a likely typo)",
+      "hint": "Rename the call to checkout_started.",
+      "event": "checkout_startd",
+      "planEvent": "checkout_started",
+      "file": "web/src/pages/Checkout.tsx",
+      "line": 8,
+      "col": 13,
+      "where": "code",
+      "fix": "checkout_started",
+      "ruleId": "TA003",
+      "ruleName": "renamed-event",
+      "severity": "error",
+      "category": "continuity",
+      "sites": [
+        {
+          "file": "web/src/pages/Checkout.tsx",
+          "line": 8,
+          "col": 13
+        }
+      ]
+    },
+    {
+      "message": "Order Completed fires instead of planned order_completed (the same words in a different spelling style)",
+      "hint": "Rename the call to order_completed.",
+      "event": "Order Completed",
+      "planEvent": "order_completed",
+      "file": "web/src/pages/Checkout.tsx",
+      "line": 13,
+      "col": 5,
+      "where": "code",
+      "fix": "order_completed",
+      "ruleId": "TA003",
+      "ruleName": "renamed-event",
+      "severity": "error",
+      "category": "continuity",
+      "sites": [
+        {
+          "file": "web/src/pages/Checkout.tsx",
+          "line": 13,
+          "col": 5
+        }
+      ]
+    },
+    {
+      "message": "team_invite_sent is missing required property source",
+      "hint": "Pass source here, or mark it optional in the plan.",
+      "event": "team_invite_sent",
+      "property": "source",
+      "file": "web/src/pages/Onboarding.tsx",
+      "line": 9,
+      "col": 5,
+      "where": "code",
+      "ruleId": "TA006",
+      "ruleName": "missing-required-property",
+      "severity": "error",
+      "category": "properties"
+    },
+    {
+      "message": "order_completed.revenue is string \"49.00\", the plan expects number",
+      "hint": "Send revenue as number.",
+      "event": "order_completed",
+      "property": "revenue",
+      "file": "web/src/pages/Checkout.tsx",
+      "line": 15,
+      "col": 7,
+      "where": "code",
+      "ruleId": "TA008",
+      "ruleName": "property-type",
+      "severity": "error",
+      "category": "properties"
+    },
+    {
+      "message": "plan_upgraded.billing is \"annually\", not one of \"monthly\", \"annual\"",
+      "hint": "Use one of \"monthly\", \"annual\", or add \"annually\" to the plan.",
+      "event": "plan_upgraded",
+      "property": "billing",
+      "file": "web/src/pages/Settings.tsx",
+      "line": 6,
+      "col": 74,
+      "where": "code",
+      "ruleId": "TA008",
+      "ruleName": "property-type",
+      "severity": "error",
+      "category": "properties"
+    },
+    {
+      "message": "ShareLinkCopied does not follow snake_case object_action",
+      "hint": "Rename to share_link_copied.",
+      "event": "ShareLinkCopied",
+      "file": "web/src/components/ShareButton.tsx",
+      "line": 8,
+      "col": 18,
+      "where": "code",
+      "ruleId": "TA004",
+      "ruleName": "event-naming",
+      "severity": "warning",
+      "category": "naming"
+    },
+    {
+      "message": "Order Completed does not follow snake_case object_action",
+      "hint": "Rename to order_completed.",
+      "event": "Order Completed",
+      "file": "web/src/pages/Checkout.tsx",
+      "line": 13,
+      "col": 5,
+      "where": "code",
+      "ruleId": "TA004",
+      "ruleName": "event-naming",
+      "severity": "warning",
+      "category": "naming"
+    },
+    {
+      "message": "payment_failed sends retry, which the plan does not define",
+      "hint": "Add retry to the plan for payment_failed, or stop sending it.",
+      "event": "payment_failed",
+      "property": "retry",
+      "file": "api/app/billing.py",
+      "line": 16,
+      "col": 57,
+      "where": "code",
+      "ruleId": "TA007",
+      "ruleName": "unplanned-property",
+      "severity": "warning",
+      "category": "properties"
+    },
+    {
+      "message": "legacy_page_view sends path, which the plan does not define",
+      "hint": "Add path to the plan for legacy_page_view, or stop sending it.",
+      "event": "legacy_page_view",
+      "property": "path",
+      "file": "web/src/legacy/pageviews.js",
+      "line": 3,
+      "col": 48,
+      "where": "code",
+      "ruleId": "TA007",
+      "ruleName": "unplanned-property",
+      "severity": "warning",
+      "category": "properties"
+    },
+    {
+      "message": "Property pageUrl does not follow snake_case",
+      "hint": "Rename to page_url.",
+      "event": "ShareLinkCopied",
+      "property": "pageUrl",
+      "file": "web/src/components/ShareButton.tsx",
+      "line": 8,
+      "col": 67,
+      "where": "code",
+      "ruleId": "TA009",
+      "ruleName": "property-naming",
+      "severity": "warning",
+      "category": "naming"
+    },
+    {
+      "message": "Event name `search_${mode}_used` is built at runtime and cannot be traced",
+      "hint": "Use a fixed name and move the variable part into a property.",
+      "event": "`search_${mode}_used`",
+      "file": "web/src/components/SearchBar.tsx",
+      "line": 7,
+      "col": 15,
+      "where": "code",
+      "ruleId": "TA010",
+      "ruleName": "dynamic-event-name",
+      "severity": "warning",
+      "category": "continuity"
+    },
+    {
+      "message": "legacy_page_view is deprecated in the plan but still fires",
+      "hint": "Remove the call or switch to the replacement event.",
+      "event": "legacy_page_view",
+      "file": "web/src/legacy/pageviews.js",
+      "line": 3,
+      "col": 20,
+      "where": "code",
+      "ruleId": "TA011",
+      "ruleName": "deprecated-event",
+      "severity": "warning",
+      "category": "continuity",
+      "sites": [
+        {
+          "file": "web/src/legacy/pageviews.js",
+          "line": 3,
+          "col": 20
+        }
+      ]
+    }
+  ],
+  "notes": null
+}

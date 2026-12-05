@@ -1,0 +1,21 @@
+track-audit  examples/clean/tracking-plan.json vs clean (2 files, 4 call sites)
+
+Tracking health A+  100/100
+Every trace is continuous
+All 4 planned events fire under their planned names, from 4 call sites, with the
+planned properties.
+
+  Coverage     100%   4 of 4 planned events fire
+  Conformance  100%   4 of 4 call sites use a planned name
+  Properties   100%   13 of 13 property checks pass
+  Naming       100%   4 of 4 event names follow the convention
+
+Continuity
+                      plan              code
+          Signup Completed ──────────── Signup Completed
+           Order Completed ──────────── Order Completed
+            Product Viewed ──────────── Product Viewed
+              Cart Updated ──────────── Cart Updated
+
+0 errors, 0 warnings. Convention: Object Action.
+Badge: https://img.shields.io/badge/tracking%20health-A%2B%20100-1F9D55?labelColor=111111

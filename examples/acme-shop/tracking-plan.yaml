@@ -1,0 +1,115 @@
+# Acme Shop tracking plan. Owned by the growth analytics team.
+# Events are snake_case object_action, past tense. Properties are snake_case.
+version: 3
+convention: object_action
+property_convention: snake_case
+global_properties: [app_version]
+
+events:
+  - name: signup_started
+    description: The signup form was opened.
+    owner: growth
+    properties:
+      method: { type: string, required: true, enum: [email, google, github] }
+
+  - name: signup_completed
+    description: An account was created and the user is signed in.
+    owner: growth
+    properties:
+      method: { type: string, required: true, enum: [email, google, github] }
+      plan: { type: string, required: true, enum: [free, pro, team] }
+      referrer: string
+
+  - name: onboarding_step_viewed
+    description: A step of the onboarding checklist was shown.
+    owner: activation
+    properties:
+      step: { type: number, required: true }
+      step_name: string
+
+  - name: team_invite_sent
+    description: A user invited teammates from onboarding or settings.
+    owner: activation
+    properties:
+      invitee_count: { type: number, required: true }
+      role: { type: string, enum: [admin, member] }
+      source: { type: string, required: true, enum: [onboarding, settings] }
+
+  - name: search_performed
+    description: A product search returned results.
+    owner: discovery
+    properties:
+      query: { type: string, required: true }
+      results_count: number
+      filters: array
+
+  - name: checkout_started
+    description: The cart moved to the checkout page.
+    owner: revenue
+    properties:
+      cart_value: { type: number, required: true }
+      item_count: { type: number, required: true }
+
+  - name: order_completed
+    description: Payment succeeded and an order was created.
+    owner: revenue
+    properties:
+      order_id: { type: string, required: true }
+      revenue: { type: number, required: true }
+      currency: { type: string, required: true, enum: [USD, EUR, GBP] }
+
+  - name: plan_upgraded
+    description: A workspace moved to a higher plan.
+    owner: revenue
+    properties:
+      from_plan: { type: string, required: true }
+      to_plan: { type: string, required: true }
+      billing: { type: string, enum: [monthly, annual] }
+
+  - name: subscription_renewed
+    description: A paid subscription renewed (server side).
+    owner: revenue
+    properties:
+      plan: { type: string, required: true }
+      mrr: number
+
+  - name: payment_failed
+    description: A charge was declined (server side).
+    owner: revenue
+    properties:
+      reason: { type: string, required: true }
+      amount: number
+
+  - name: trial_ended
+    description: A free trial reached its end date (server side).
+    owner: revenue
+    properties:
+      converted: { type: boolean, required: true }
+
+  - name: account_deleted
+    description: A user deleted their account (server side).
+    owner: platform
+    properties:
+      reason: string
+
+  - name: report_exported
+    description: A dashboard report was exported to CSV or PDF.
+    owner: insights
+    properties:
+      format: { type: string, required: true, enum: [csv, pdf] }
+
+  - name: dashboard_viewed
+    description: A dashboard was opened.
+    owner: insights
+    properties:
+      dashboard_id: { type: string, required: true }
+
+  - name: feature_flag_evaluated
+    description: Not built yet; planned for the experimentation launch.
+    status: planned
+    owner: platform
+
+  - name: legacy_page_view
+    description: Old page view event, replaced by the analytics page() call.
+    status: deprecated
+    owner: platform

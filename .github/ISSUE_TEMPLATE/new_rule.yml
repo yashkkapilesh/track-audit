@@ -1,0 +1,35 @@
+name: New rule or SDK pattern
+description: Propose a new check, or an analytics SDK whose calls track-audit should recognise
+labels: [new-rule]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is it
+      options: [A new rule, A new SDK call pattern, A new tracking plan format]
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: What goes wrong in the data when this is not caught?
+    validations:
+      required: true
+  - type: textarea
+    id: bad
+    attributes:
+      label: Code (or plan) that should be flagged / recognised
+      render: typescript
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: Code (or plan) that must NOT be flagged
+      render: typescript
+  - type: textarea
+    id: detection
+    attributes:
+      label: Deterministic detection idea
+      description: Rules must be deterministic (no network, no randomness).

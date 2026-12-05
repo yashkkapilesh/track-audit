@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ matrix.node }}
+      - name: Lint (syntax, banned APIs, rule docs)
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Keyless demo runs
+        run: node bin/track-audit.js --demo > /dev/null
+      - name: Dogfood - the clean example must stay at A+ with zero findings
+        run: node bin/track-audit.js examples/clean --max-warnings 0 --fail-under 97
+      - name: Committed examples are up to date
+        run: |
+          npm run examples
+          git diff --exit-code -- examples/output
+      - name: Package dry run
+        run: npm pack --dry-run

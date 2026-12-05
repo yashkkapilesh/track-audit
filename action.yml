@@ -1,0 +1,111 @@
+name: 'track-audit: tracking plan vs code'
+description: 'Check analytics calls against your tracking plan. Annotates pull requests, uploads SARIF and gates on a tracking health grade.'
+author: 'yashkkapilesh'
+branding:
+  icon: 'activity'
+  color: 'green'
+
+inputs:
+  src:
+    description: 'Source directories or globs to scan, separated by spaces or newlines.'
+    required: false
+    default: '.'
+  plan:
+    description: 'Path to the tracking plan (.yaml, .json or .csv). Default: auto-discovered tracking-plan.*'
+    required: false
+    default: ''
+  fail-under:
+    description: 'Fail when the score is under this grade or number (e.g. B- or 80). Empty: do not gate on the grade.'
+    required: false
+    default: ''
+  max-errors:
+    description: 'Fail when errors exceed this number (-1 = unlimited).'
+    required: false
+    default: '0'
+  max-warnings:
+    description: 'Fail when warnings exceed this number (-1 = unlimited).'
+    required: false
+    default: '-1'
+  sarif-file:
+    description: 'Where to write the SARIF report.'
+    required: false
+    default: 'track-audit.sarif'
+  upload-sarif:
+    description: 'Upload SARIF to GitHub code scanning (needs permissions: security-events: write).'
+    required: false
+    default: 'true'
+  out-dir:
+    description: 'Optional directory for the HTML report, SVG card, JSON, Markdown and badge.'
+    required: false
+    default: ''
+  step-summary:
+    description: 'Write the Markdown report to the job summary (true/false).'
+    required: false
+    default: 'true'
+  node-version:
+    description: 'Node.js version to run track-audit with.'
+    required: false
+    default: '20'
+
+outputs:
+  grade:
+    description: 'Tracking health grade, e.g. B+.'
+    value: ${{ steps.audit.outputs.grade }}
+  score:
+    description: 'Tracking health score, 0 to 100.'
+    value: ${{ steps.audit.outputs.score }}
+  exit-code:
+    description: '0 pass, 1 gate failed, 2 usage or input error.'
+    value: ${{ steps.audit.outputs.exit-code }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Node.js
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      with:
+        node-version: ${{ inputs.node-version }}
+
+    - name: Run track-audit
+      id: audit
+      shell: bash
+      env:
+        INPUT_SRC: ${{ inputs.src }}
+        INPUT_PLAN: ${{ inputs.plan }}
+        INPUT_FAIL_UNDER: ${{ inputs.fail-under }}
+        INPUT_MAX_ERRORS: ${{ inputs.max-errors }}
+        INPUT_MAX_WARNINGS: ${{ inputs.max-warnings }}
+        INPUT_SARIF: ${{ inputs.sarif-file }}
+        INPUT_OUT_DIR: ${{ inputs.out-dir }}
+        INPUT_SUMMARY: ${{ inputs.step-summary }}
+      run: |
+        set -f
+        read -r -d '' -a paths <<< "$INPUT_SRC" || true
+        json="${RUNNER_TEMP:-/tmp}/track-audit.json"
+        md="${RUNNER_TEMP:-/tmp}/track-audit.md"
+        args=(--format github --no-color --sarif "$INPUT_SARIF" --json "$json" --md "$md" --max-errors "$INPUT_MAX_ERRORS" --max-warnings "$INPUT_MAX_WARNINGS")
+        if [ -n "$INPUT_PLAN" ]; then args+=(--plan "$INPUT_PLAN"); fi
+        if [ -n "$INPUT_FAIL_UNDER" ]; then args+=(--fail-under "$INPUT_FAIL_UNDER"); fi
+        if [ -n "$INPUT_OUT_DIR" ]; then args+=(--out-dir "$INPUT_OUT_DIR"); fi
+        set +e
+        node "$GITHUB_ACTION_PATH/bin/track-audit.js" "${args[@]}" -- "${paths[@]}"
+        code=$?
+        set -e
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+        if [ -f "$json" ]; then
+          node -e 'const r=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));console.log("grade="+r.score.grade);console.log("score="+(r.score.score??""))' "$json" >> "$GITHUB_OUTPUT"
+        fi
+        if [ "$INPUT_SUMMARY" = "true" ] && [ -f "$md" ]; then cat "$md" >> "$GITHUB_STEP_SUMMARY"; fi
+
+    - name: Upload SARIF to code scanning
+      if: ${{ always() && inputs.upload-sarif == 'true' && hashFiles(inputs.sarif-file) != '' }}
+      uses: github/codeql-action/upload-sarif@ff0a06e83cb2de871e5a09832bc6a81e7276941f # v3.28.18
+      with:
+        sarif_file: ${{ inputs.sarif-file }}
+        category: track-audit
+
+    - name: Fail when the gate failed
+      shell: bash
+      env:
+        CODE: ${{ steps.audit.outputs.exit-code }}
+      run: exit "${CODE:-2}"

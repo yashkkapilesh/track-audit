@@ -1,0 +1,18 @@
+::error file=tracking-plan.yaml,line=83,col=1,title=TA001 missing-event::trial_ended is in the plan but never fires. Instrument it where the action completes, or mark it status: planned until it ships.
+::error file=tracking-plan.yaml,line=95,col=1,title=TA001 missing-event::report_exported is in the plan but never fires. Instrument it where the action completes, or mark it status: planned until it ships.
+::error file=tracking-plan.yaml,line=101,col=1,title=TA001 missing-event::dashboard_viewed is in the plan but never fires. Instrument it where the action completes, or mark it status: planned until it ships.
+::error file=api/app/billing.py,line=21,col=5,title=TA002 unplanned-event::trial_expired fires in 1 place but is not in the plan. Add it to the plan with a description and its properties, or remove the call.
+::error file=web/src/components/ShareButton.tsx,line=8,col=18,title=TA002 unplanned-event::ShareLinkCopied fires in 1 place but is not in the plan. Add it to the plan with a description and its properties, or remove the call.
+::error file=web/src/pages/Checkout.tsx,line=8,col=13,title=TA003 renamed-event::checkout_startd fires instead of planned checkout_started (a likely typo). Rename the call to checkout_started.
+::error file=web/src/pages/Checkout.tsx,line=13,col=5,title=TA003 renamed-event::Order Completed fires instead of planned order_completed (the same words in a different spelling style). Rename the call to order_completed.
+::error file=web/src/pages/Onboarding.tsx,line=9,col=5,title=TA006 missing-required-property::team_invite_sent is missing required property source. Pass source here, or mark it optional in the plan.
+::error file=web/src/pages/Checkout.tsx,line=15,col=7,title=TA008 property-type::order_completed.revenue is string "49.00", the plan expects number. Send revenue as number.
+::error file=web/src/pages/Settings.tsx,line=6,col=74,title=TA008 property-type::plan_upgraded.billing is "annually", not one of "monthly", "annual". Use one of "monthly", "annual", or add "annually" to the plan.
+::warning file=web/src/components/ShareButton.tsx,line=8,col=18,title=TA004 event-naming::ShareLinkCopied does not follow snake_case object_action. Rename to share_link_copied.
+::warning file=web/src/pages/Checkout.tsx,line=13,col=5,title=TA004 event-naming::Order Completed does not follow snake_case object_action. Rename to order_completed.
+::warning file=api/app/billing.py,line=16,col=57,title=TA007 unplanned-property::payment_failed sends retry, which the plan does not define. Add retry to the plan for payment_failed, or stop sending it.
+::warning file=web/src/legacy/pageviews.js,line=3,col=48,title=TA007 unplanned-property::legacy_page_view sends path, which the plan does not define. Add path to the plan for legacy_page_view, or stop sending it.
+::warning file=web/src/components/ShareButton.tsx,line=8,col=67,title=TA009 property-naming::Property pageUrl does not follow snake_case. Rename to page_url.
+::warning file=web/src/components/SearchBar.tsx,line=7,col=15,title=TA010 dynamic-event-name::Event name `search_${mode}_used` is built at runtime and cannot be traced. Use a fixed name and move the variable part into a property.
+::warning file=web/src/legacy/pageviews.js,line=3,col=20,title=TA011 deprecated-event::legacy_page_view is deprecated in the plan but still fires. Remove the call or switch to the replacement event.
+Tracking health C (73/100): 10 errors, 7 warnings

@@ -1,0 +1,83 @@
+track-audit  tracking-plan.yaml vs acme-shop (12 files, 16 call sites)
+
+Tracking health C  73/100
+3 planned events never fire, 4 fire off the plan
+9 of 14 planned events fire, 2 calls use a near-miss name, 5 property faults at
+call sites and 1 name built at runtime.
+
+  Coverage      64%   9 of 14 planned events fire
+  Conformance   63%   10 of 16 call sites use a planned name
+  Properties    89%   42 of 47 property checks pass
+  Naming        90%   18 of 20 event names follow the convention
+
+Continuity
+                      plan              code
+            signup_started ──────────── signup_started
+          signup_completed ──────────── signup_completed
+    onboarding_step_viewed ──────────── onboarding_step_viewed
+          team_invite_sent ─────■────── team_invite_sent       1 property fault
+          search_performed ──────────── search_performed
+          checkout_started ┄┄┄┄~~~~┄┄┄┄ checkout_startd        typo
+           order_completed ┄┄┄┄~~~~┄┄┄┄ Order Completed        case style
+             plan_upgraded ─────■────── plan_upgraded          1 property fault
+      subscription_renewed ──────────── subscription_renewed
+            payment_failed ─────■────── payment_failed         1 property fault
+               trial_ended ─────×                              never fires
+           account_deleted ──────────── account_deleted
+           report_exported ─────×                              never fires
+          dashboard_viewed ─────×                              never fires
+    feature_flag_evaluated                                     planned
+          legacy_page_view ─ ─ ─ ─ ─ ─  legacy_page_view       deprecated
+                                 ×───── trial_expired          not in plan
+                                 ×───── ShareLinkCopied        not in plan
+                                  ····· `search_${mode}_used`  runtime name
+
+Findings
+
+  tracking-plan.yaml
+    83:1   error    trial_ended is in the plan but never fires            TA001
+    95:1   error    report_exported is in the plan but never fires        TA001
+    101:1  error    dashboard_viewed is in the plan but never fires       TA001
+
+  api/app/billing.py
+    16:57  warning  payment_failed sends retry, which the plan does not   TA007
+                    define
+    21:5   error    trial_expired fires in 1 place but is not in the plan TA002
+
+  web/src/components/SearchBar.tsx
+    7:15   warning  Event name `search_${mode}_used` is built at runtime  TA010
+                    and cannot be traced
+
+  web/src/components/ShareButton.tsx
+    8:18   error    ShareLinkCopied fires in 1 place but is not in the    TA002
+                    plan
+    8:18   warning  ShareLinkCopied does not follow snake_case            TA004
+                    object_action
+    8:67   warning  Property pageUrl does not follow snake_case           TA009
+
+  web/src/legacy/pageviews.js
+    3:20   warning  legacy_page_view is deprecated in the plan but still  TA011
+                    fires
+    3:48   warning  legacy_page_view sends path, which the plan does not  TA007
+                    define
+
+  web/src/pages/Checkout.tsx
+    8:13   error    checkout_startd fires instead of planned              TA003
+                    checkout_started (a likely typo)
+    13:5   error    Order Completed fires instead of planned              TA003
+                    order_completed (the same words in a different
+                    spelling style)
+    13:5   warning  Order Completed does not follow snake_case            TA004
+                    object_action
+    15:7   error    order_completed.revenue is string "49.00", the plan   TA008
+                    expects number
+
+  web/src/pages/Onboarding.tsx
+    9:5    error    team_invite_sent is missing required property source  TA006
+
+  web/src/pages/Settings.tsx
+    6:74   error    plan_upgraded.billing is "annually", not one of       TA008
+                    "monthly", "annual"
+
+10 errors, 7 warnings. Convention: snake_case object_action.
+Badge: https://img.shields.io/badge/tracking%20health-C%2073-D4A017?labelColor=111111

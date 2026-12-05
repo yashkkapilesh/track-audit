@@ -1,0 +1,41 @@
+{
+  "convention": "Object Action",
+  "property_convention": "snake_case",
+  "events": [
+    {
+      "name": "Signup Completed",
+      "description": "An account was created.",
+      "properties": {
+        "type": "object",
+        "properties": {
+          "method": { "type": "string", "enum": ["email", "google"] },
+          "plan": { "type": "string" }
+        },
+        "required": ["method"]
+      }
+    },
+    {
+      "name": "Order Completed",
+      "description": "Payment succeeded and an order was created.",
+      "properties": {
+        "type": "object",
+        "properties": {
+          "order_id": { "type": "string" },
+          "revenue": { "type": "number" },
+          "currency": { "type": "string" }
+        },
+        "required": ["order_id", "revenue", "currency"]
+      }
+    },
+    {
+      "name": "Product Viewed",
+      "description": "A product page was opened.",
+      "properties": { "product_id": { "type": "string", "required": true } }
+    },
+    {
+      "name": "Cart Updated",
+      "description": "Items were added to or removed from the cart.",
+      "properties": { "item_count": { "type": "number", "required": true } }
+    }
+  ]
+}

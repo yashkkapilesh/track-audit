@@ -1,0 +1,19 @@
+{
+  "name": "track-audit",
+  "description": "Tracking plan vs code. Scans JS/TS and Python for Segment, PostHog, Amplitude, Mixpanel and wrapper calls, then flags planned events that never fire, unplanned and misspelled events, property faults and naming drift. Tracking health grade, SARIF, GitHub Action. Local, zero dependencies.",
+  "topics": [
+    "product-management",
+    "analytics",
+    "tracking-plan",
+    "event-tracking",
+    "data-quality",
+    "segment",
+    "posthog",
+    "amplitude",
+    "mixpanel",
+    "linter",
+    "sarif",
+    "github-action"
+  ],
+  "homepage": ""
+}

@@ -1,0 +1,800 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "track-audit",
+          "semanticVersion": "0.1.0",
+          "informationUri": "https://github.com/yashkkapilesh/track-audit",
+          "rules": [
+            {
+              "id": "TA001",
+              "name": "MissingEvent",
+              "shortDescription": {
+                "text": "A planned event never fires in code."
+              },
+              "fullDescription": {
+                "text": "Dashboards and funnels built on this event will stay empty, and nobody notices until a launch review."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta001-missing-event",
+              "help": {
+                "text": "Dashboards and funnels built on this event will stay empty, and nobody notices until a launch review.\n\nFix: Instrument the event where the action completes, or mark it `status: planned` until it is built.",
+                "markdown": "Dashboards and funnels built on this event will stay empty, and nobody notices until a launch review.\n\n**Fix:** Instrument the event where the action completes, or mark it `status: planned` until it is built."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "continuity",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "continuity"
+                ]
+              }
+            },
+            {
+              "id": "TA002",
+              "name": "UnplannedEvent",
+              "shortDescription": {
+                "text": "Code fires an event that is not in the tracking plan."
+              },
+              "fullDescription": {
+                "text": "Unplanned events have no owner or definition, pile up in the analytics tool and get misread."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta002-unplanned-event",
+              "help": {
+                "text": "Unplanned events have no owner or definition, pile up in the analytics tool and get misread.\n\nFix: Add the event to the plan with a description and properties, or remove the call.",
+                "markdown": "Unplanned events have no owner or definition, pile up in the analytics tool and get misread.\n\n**Fix:** Add the event to the plan with a description and properties, or remove the call."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "continuity",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "continuity"
+                ]
+              }
+            },
+            {
+              "id": "TA003",
+              "name": "RenamedEvent",
+              "shortDescription": {
+                "text": "Code fires a near-miss of a planned name (typo, reordered words or a different case style)."
+              },
+              "fullDescription": {
+                "text": "A near-miss name splits one event into two in the analytics tool, so every chart on the planned name undercounts."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta003-renamed-event",
+              "help": {
+                "text": "A near-miss name splits one event into two in the analytics tool, so every chart on the planned name undercounts.\n\nFix: Use the planned name exactly. If the new name is intended, rename it in the plan and migrate the history.",
+                "markdown": "A near-miss name splits one event into two in the analytics tool, so every chart on the planned name undercounts.\n\n**Fix:** Use the planned name exactly. If the new name is intended, rename it in the plan and migrate the history."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "continuity",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "continuity"
+                ]
+              }
+            },
+            {
+              "id": "TA004",
+              "name": "EventNaming",
+              "shortDescription": {
+                "text": "Event name does not follow the naming convention of the plan."
+              },
+              "fullDescription": {
+                "text": "Mixed conventions (\"Signup Completed\", \"signup_completed\", \"signupCompleted\") make events hard to find and easy to duplicate."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta004-event-naming",
+              "help": {
+                "text": "Mixed conventions (\"Signup Completed\", \"signup_completed\", \"signupCompleted\") make events hard to find and easy to duplicate.\n\nFix: Rename to the plan convention (set `convention:` in the plan; the default is detected from the plan).",
+                "markdown": "Mixed conventions (\"Signup Completed\", \"signup_completed\", \"signupCompleted\") make events hard to find and easy to duplicate.\n\n**Fix:** Rename to the plan convention (set `convention:` in the plan; the default is detected from the plan)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "naming",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "naming"
+                ]
+              }
+            },
+            {
+              "id": "TA005",
+              "name": "EventTense",
+              "shortDescription": {
+                "text": "Object-action event names should end in a past-tense verb (\"order_completed\", not \"complete_order\")."
+              },
+              "fullDescription": {
+                "text": "An event records something that already happened. Past tense keeps names predictable and sortable by object."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta005-event-tense",
+              "help": {
+                "text": "An event records something that already happened. Past tense keeps names predictable and sortable by object.\n\nFix: Put the object first and the past-tense action last: `report_exported`, `Order Completed`.",
+                "markdown": "An event records something that already happened. Past tense keeps names predictable and sortable by object.\n\n**Fix:** Put the object first and the past-tense action last: `report_exported`, `Order Completed`."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "naming",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "naming"
+                ]
+              }
+            },
+            {
+              "id": "TA006",
+              "name": "MissingRequiredProperty",
+              "shortDescription": {
+                "text": "A call site does not send a property the plan marks as required."
+              },
+              "fullDescription": {
+                "text": "Breakdowns by a required property silently drop these events, so segments stop adding up."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta006-missing-required-property",
+              "help": {
+                "text": "Breakdowns by a required property silently drop these events, so segments stop adding up.\n\nFix: Pass the property at the call site, or make it optional in the plan.",
+                "markdown": "Breakdowns by a required property silently drop these events, so segments stop adding up.\n\n**Fix:** Pass the property at the call site, or make it optional in the plan."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "properties",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "properties"
+                ]
+              }
+            },
+            {
+              "id": "TA007",
+              "name": "UnplannedProperty",
+              "shortDescription": {
+                "text": "A call site sends a property the plan does not define for this event."
+              },
+              "fullDescription": {
+                "text": "Undefined properties have no type or meaning; they drift between call sites and leak data you did not mean to collect."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta007-unplanned-property",
+              "help": {
+                "text": "Undefined properties have no type or meaning; they drift between call sites and leak data you did not mean to collect.\n\nFix: Add the property to the plan, or stop sending it. Set `allow_extra_properties: true` to turn this off.",
+                "markdown": "Undefined properties have no type or meaning; they drift between call sites and leak data you did not mean to collect.\n\n**Fix:** Add the property to the plan, or stop sending it. Set `allow_extra_properties: true` to turn this off."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "properties",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "properties"
+                ]
+              }
+            },
+            {
+              "id": "TA008",
+              "name": "PropertyType",
+              "shortDescription": {
+                "text": "A literal property value has the wrong type or is not one of the allowed values."
+              },
+              "fullDescription": {
+                "text": "A revenue sent as \"49.00\" cannot be summed; an enum value outside the list becomes its own segment."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta008-property-type",
+              "help": {
+                "text": "A revenue sent as \"49.00\" cannot be summed; an enum value outside the list becomes its own segment.\n\nFix: Send the planned type and one of the allowed values, or update the plan.",
+                "markdown": "A revenue sent as \"49.00\" cannot be summed; an enum value outside the list becomes its own segment.\n\n**Fix:** Send the planned type and one of the allowed values, or update the plan."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "properties",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "properties"
+                ]
+              }
+            },
+            {
+              "id": "TA009",
+              "name": "PropertyNaming",
+              "shortDescription": {
+                "text": "Property name does not follow the property naming convention (snake_case by default)."
+              },
+              "fullDescription": {
+                "text": "`cartValue` and `cart_value` become two columns in the warehouse."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta009-property-naming",
+              "help": {
+                "text": "`cartValue` and `cart_value` become two columns in the warehouse.\n\nFix: Rename to the plan convention (`property_convention:` in the plan).",
+                "markdown": "`cartValue` and `cart_value` become two columns in the warehouse.\n\n**Fix:** Rename to the plan convention (`property_convention:` in the plan)."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "naming",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "naming"
+                ]
+              }
+            },
+            {
+              "id": "TA010",
+              "name": "DynamicEventName",
+              "shortDescription": {
+                "text": "The event name is built at runtime, so it cannot be checked against the plan."
+              },
+              "fullDescription": {
+                "text": "Template-literal names (`search_${mode}`) create an open-ended set of events no plan can describe."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta010-dynamic-event-name",
+              "help": {
+                "text": "Template-literal names (`search_${mode}`) create an open-ended set of events no plan can describe.\n\nFix: Use one fixed name and move the variable part into a property, or a constant the scanner can resolve.",
+                "markdown": "Template-literal names (`search_${mode}`) create an open-ended set of events no plan can describe.\n\n**Fix:** Use one fixed name and move the variable part into a property, or a constant the scanner can resolve."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "continuity",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "continuity"
+                ]
+              }
+            },
+            {
+              "id": "TA011",
+              "name": "DeprecatedEvent",
+              "shortDescription": {
+                "text": "Code still fires an event the plan marks as deprecated."
+              },
+              "fullDescription": {
+                "text": "Deprecated events keep costing volume and keep confusing people who find them in the analytics tool."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta011-deprecated-event",
+              "help": {
+                "text": "Deprecated events keep costing volume and keep confusing people who find them in the analytics tool.\n\nFix: Remove the call or move it to the replacement event.",
+                "markdown": "Deprecated events keep costing volume and keep confusing people who find them in the analytics tool.\n\n**Fix:** Remove the call or move it to the replacement event."
+              },
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "category": "continuity",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "continuity"
+                ]
+              }
+            },
+            {
+              "id": "TA012",
+              "name": "DuplicatePlanEvent",
+              "shortDescription": {
+                "text": "The plan defines the same event twice, or two names that differ only in spelling style."
+              },
+              "fullDescription": {
+                "text": "Two definitions of one event drift apart and nobody knows which one is right."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta012-duplicate-plan-event",
+              "help": {
+                "text": "Two definitions of one event drift apart and nobody knows which one is right.\n\nFix: Keep one definition and delete the other.",
+                "markdown": "Two definitions of one event drift apart and nobody knows which one is right.\n\n**Fix:** Keep one definition and delete the other."
+              },
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "category": "plan",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "plan"
+                ]
+              }
+            },
+            {
+              "id": "TA013",
+              "name": "UndocumentedEvent",
+              "shortDescription": {
+                "text": "A planned event has no description (off by default)."
+              },
+              "fullDescription": {
+                "text": "Without a definition, two people will read the same event differently."
+              },
+              "helpUri": "https://github.com/yashkkapilesh/track-audit/blob/main/docs/rules.md#ta013-undocumented-event",
+              "help": {
+                "text": "Without a definition, two people will read the same event differently.\n\nFix: Add one sentence: when exactly the event fires.",
+                "markdown": "Without a definition, two people will read the same event differently.\n\n**Fix:** Add one sentence: when exactly the event fires."
+              },
+              "defaultConfiguration": {
+                "level": "none"
+              },
+              "properties": {
+                "category": "plan",
+                "tags": [
+                  "analytics",
+                  "tracking-plan",
+                  "plan"
+                ]
+              }
+            }
+          ]
+        }
+      },
+      "originalUriBaseIds": {
+        "%SRCROOT%": {
+          "description": {
+            "text": "Scanned source root"
+          }
+        },
+        "PLANROOT": {
+          "description": {
+            "text": "Working directory of the tracking plan"
+          }
+        }
+      },
+      "results": [
+        {
+          "ruleId": "TA001",
+          "level": "error",
+          "message": {
+            "text": "trial_ended is in the plan but never fires. Instrument it where the action completes, or mark it status: planned until it ships."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tracking-plan.yaml",
+                  "uriBaseId": "PLANROOT"
+                },
+                "region": {
+                  "startLine": 83,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA001:tracking-plan.yaml:trial_ended:"
+          },
+          "ruleIndex": 0
+        },
+        {
+          "ruleId": "TA001",
+          "level": "error",
+          "message": {
+            "text": "report_exported is in the plan but never fires. Instrument it where the action completes, or mark it status: planned until it ships."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tracking-plan.yaml",
+                  "uriBaseId": "PLANROOT"
+                },
+                "region": {
+                  "startLine": 95,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA001:tracking-plan.yaml:report_exported:"
+          },
+          "ruleIndex": 0
+        },
+        {
+          "ruleId": "TA001",
+          "level": "error",
+          "message": {
+            "text": "dashboard_viewed is in the plan but never fires. Instrument it where the action completes, or mark it status: planned until it ships."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "tracking-plan.yaml",
+                  "uriBaseId": "PLANROOT"
+                },
+                "region": {
+                  "startLine": 101,
+                  "startColumn": 1
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA001:tracking-plan.yaml:dashboard_viewed:"
+          },
+          "ruleIndex": 0
+        },
+        {
+          "ruleId": "TA002",
+          "level": "error",
+          "message": {
+            "text": "trial_expired fires in 1 place but is not in the plan. Add it to the plan with a description and its properties, or remove the call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app/billing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 21,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA002:api/app/billing.py:trial_expired:"
+          },
+          "ruleIndex": 1
+        },
+        {
+          "ruleId": "TA002",
+          "level": "error",
+          "message": {
+            "text": "ShareLinkCopied fires in 1 place but is not in the plan. Add it to the plan with a description and its properties, or remove the call."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/components/ShareButton.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA002:web/src/components/ShareButton.tsx:ShareLinkCopied:"
+          },
+          "ruleIndex": 1
+        },
+        {
+          "ruleId": "TA003",
+          "level": "error",
+          "message": {
+            "text": "checkout_startd fires instead of planned checkout_started (a likely typo). Rename the call to checkout_started."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/pages/Checkout.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 13
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA003:web/src/pages/Checkout.tsx:checkout_startd:"
+          },
+          "ruleIndex": 2
+        },
+        {
+          "ruleId": "TA003",
+          "level": "error",
+          "message": {
+            "text": "Order Completed fires instead of planned order_completed (the same words in a different spelling style). Rename the call to order_completed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/pages/Checkout.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA003:web/src/pages/Checkout.tsx:Order Completed:"
+          },
+          "ruleIndex": 2
+        },
+        {
+          "ruleId": "TA006",
+          "level": "error",
+          "message": {
+            "text": "team_invite_sent is missing required property source. Pass source here, or mark it optional in the plan."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/pages/Onboarding.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 9,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA006:web/src/pages/Onboarding.tsx:team_invite_sent:source"
+          },
+          "ruleIndex": 5
+        },
+        {
+          "ruleId": "TA008",
+          "level": "error",
+          "message": {
+            "text": "order_completed.revenue is string \"49.00\", the plan expects number. Send revenue as number."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/pages/Checkout.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 15,
+                  "startColumn": 7
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA008:web/src/pages/Checkout.tsx:order_completed:revenue"
+          },
+          "ruleIndex": 7
+        },
+        {
+          "ruleId": "TA008",
+          "level": "error",
+          "message": {
+            "text": "plan_upgraded.billing is \"annually\", not one of \"monthly\", \"annual\". Use one of \"monthly\", \"annual\", or add \"annually\" to the plan."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/pages/Settings.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 6,
+                  "startColumn": 74
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA008:web/src/pages/Settings.tsx:plan_upgraded:billing"
+          },
+          "ruleIndex": 7
+        },
+        {
+          "ruleId": "TA004",
+          "level": "warning",
+          "message": {
+            "text": "ShareLinkCopied does not follow snake_case object_action. Rename to share_link_copied."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/components/ShareButton.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 18
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA004:web/src/components/ShareButton.tsx:ShareLinkCopied:"
+          },
+          "ruleIndex": 3
+        },
+        {
+          "ruleId": "TA004",
+          "level": "warning",
+          "message": {
+            "text": "Order Completed does not follow snake_case object_action. Rename to order_completed."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/pages/Checkout.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 13,
+                  "startColumn": 5
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA004:web/src/pages/Checkout.tsx:Order Completed:"
+          },
+          "ruleIndex": 3
+        },
+        {
+          "ruleId": "TA007",
+          "level": "warning",
+          "message": {
+            "text": "payment_failed sends retry, which the plan does not define. Add retry to the plan for payment_failed, or stop sending it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "api/app/billing.py",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 16,
+                  "startColumn": 57
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA007:api/app/billing.py:payment_failed:retry"
+          },
+          "ruleIndex": 6
+        },
+        {
+          "ruleId": "TA007",
+          "level": "warning",
+          "message": {
+            "text": "legacy_page_view sends path, which the plan does not define. Add path to the plan for legacy_page_view, or stop sending it."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/legacy/pageviews.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA007:web/src/legacy/pageviews.js:legacy_page_view:path"
+          },
+          "ruleIndex": 6
+        },
+        {
+          "ruleId": "TA009",
+          "level": "warning",
+          "message": {
+            "text": "Property pageUrl does not follow snake_case. Rename to page_url."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/components/ShareButton.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 8,
+                  "startColumn": 67
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA009:web/src/components/ShareButton.tsx:ShareLinkCopied:pageUrl"
+          },
+          "ruleIndex": 8
+        },
+        {
+          "ruleId": "TA010",
+          "level": "warning",
+          "message": {
+            "text": "Event name `search_${mode}_used` is built at runtime and cannot be traced. Use a fixed name and move the variable part into a property."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/components/SearchBar.tsx",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 7,
+                  "startColumn": 15
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA010:web/src/components/SearchBar.tsx:`search_${mode}_used`:"
+          },
+          "ruleIndex": 9
+        },
+        {
+          "ruleId": "TA011",
+          "level": "warning",
+          "message": {
+            "text": "legacy_page_view is deprecated in the plan but still fires. Remove the call or switch to the replacement event."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "web/src/legacy/pageviews.js",
+                  "uriBaseId": "%SRCROOT%"
+                },
+                "region": {
+                  "startLine": 3,
+                  "startColumn": 20
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "trackAudit": "TA011:web/src/legacy/pageviews.js:legacy_page_view:"
+          },
+          "ruleIndex": 10
+        }
+      ],
+      "properties": {
+        "trackingHealth": {
+          "score": 73,
+          "grade": "C"
+        }
+      }
+    }
+  ]
+}
